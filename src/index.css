@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(220 13% 18%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(220 13% 18%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(220 13% 18%);
+  --color-primary: hsl(168 45% 22%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 13% 18%);
+  --color-secondary-foreground: hsl(0 0% 98%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 9% 46%);
+  --color-accent: hsl(175 38% 32%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(168 45% 22%);
+  --radius-lg: 0.75rem;
+}
+
+.dark {
+  --color-background: hsl(220 13% 9%);
+  --color-foreground: hsl(0 0% 98%);
+  --color-card: hsl(220 13% 12%);
+  --color-card-foreground: hsl(0 0% 98%);
+  --color-popover: hsl(220 13% 12%);
+  --color-popover-foreground: hsl(0 0% 98%);
+  --color-primary: hsl(168 45% 22%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 13% 16%);
+  --color-secondary-foreground: hsl(0 0% 98%);
+  --color-muted: hsl(220 13% 16%);
+  --color-muted-foreground: hsl(220 9% 65%);
+  --color-accent: hsl(175 38% 32%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 72% 51%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-border: hsl(220 13% 20%);
+  --color-input: hsl(220 13% 20%);
+  --color-ring: hsl(168 45% 22%);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm;
+  }
+
+  .dark .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-sm;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(168 45% 22% / 0.14) 0%,
+      hsl(175 38% 32% / 0.08) 50%,
+      hsl(45 93% 47% / 0.06) 100%
+    );
+  }
+
+  .dark .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(168 45% 22% / 0.16) 0%,
+      hsl(175 38% 32% / 0.08) 40%,
+      hsl(220 13% 9%) 100%
+    );
+  }
+
+  .stat-card {
+    @apply rounded-xl border bg-card p-6 shadow-sm transition-shadow hover:shadow-md;
+  }
+
+  .gold-accent {
+    color: hsl(45 93% 47%);
+  }
+
+  .dark .gold-accent {
+    color: hsl(45 93% 58%);
+  }
+}
