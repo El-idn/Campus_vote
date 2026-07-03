@@ -3,11 +3,16 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
 
+const mocksEnabled = import.meta.env.VITE_ENABLE_MOCKS !== 'false'
+
 async function enableMocking() {
-  if (import.meta.env.PROD) return
+  if (!mocksEnabled) return
 
   const { worker } = await import('./mocks/browser')
-  return worker.start({ onUnhandledRequest: 'bypass' })
+  return worker.start({
+    onUnhandledRequest: 'bypass',
+    serviceWorker: { url: '/mockServiceWorker.js' },
+  })
 }
 
 enableMocking().then(() => {

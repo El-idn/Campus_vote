@@ -24,7 +24,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). MSW intercepts `/api/*` requests in development.
+Open [http://localhost:5173](http://localhost:5173). MSW intercepts `/api/*` requests in development and production (Vercel demo).
+
+Set `VITE_ENABLE_MOCKS=false` to disable mocks when connecting to a real backend.
 
 ```bash
 npm run build    # Production build
